@@ -4,17 +4,18 @@ import QtSensors 5.2
 import QtQuick.Layouts 1.1
 import QtPositioning 5.3
 
+
 ApplicationWindow {
     id: appWindow
 
     property var logs: [] // Логи в памяти
     readonly property int maxLogsCount: 1000
     property var lastLogTimes: ({}) // Время последнего лога для каждого датчика
+    property real previousLux: -1
 
     initialPage: Page {
         id: mainPage
 
-        // Датчики
         LightSensor {
             id: lightSensor
             active: true
@@ -22,6 +23,16 @@ ApplicationWindow {
                 if (reading) {
                     var lux = reading.illuminance;
                     bufferLog("LightSensor", qsTr("%1 lux").arg(lux));
+
+                    // Если lux >= 100, добавляем лог и меняем цвет текста
+                    if (lux >= 100) {
+                        addLog("LightSensor", "В этот момент освещённость была 100 и более: " + lux.toFixed(2) + " lux");
+                        luxText.color = "red";
+                    } else {
+                        luxText.color = Theme.highlightColor;
+                    }
+
+                    previousLux = lux;
                 }
             }
         }
@@ -72,6 +83,7 @@ ApplicationWindow {
             width: parent.width
 
             Label {
+                id: luxText
                 text: lightSensor.reading ? qsTr("%1 lux").arg(lightSensor.reading.illuminance) : qsTr("Unknown")
                 font.pixelSize: Theme.fontSizeExtraLarge
                 color: Theme.highlightColor

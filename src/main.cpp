@@ -1,6 +1,7 @@
 #include <auroraapp.h>
 #include <QtQuick>
 #include "LogSaver.h"
+#include "MLPack.h"
 
 int main(int argc, char *argv[])
 {
@@ -10,12 +11,14 @@ int main(int argc, char *argv[])
 
     QScopedPointer<QQuickView> view(Aurora::Application::createView());
 
-    // Создаем объект LogSaver
+    // Создаем объекты
     LogSaver logSaver;
+    MLPack mlPack;
 
-    // Получаем контекст QML и регистрируем объект
+    // Регистрируем в QML контексте
     QQmlContext *context = view->rootContext();
     context->setContextProperty("logSaver", &logSaver);
+    context->setContextProperty("mlPack", &mlPack);
 
     // Загружаем QML
     view->setSource(Aurora::Application::pathTo(QStringLiteral("qml/untitled2.qml")));
