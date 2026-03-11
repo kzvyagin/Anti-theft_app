@@ -1,7 +1,7 @@
 #include <auroraapp.h>
 #include <QtQuick>
 #include "LogSaver.h"
-#include "MLPack.h"
+#include "mlpack.h"
 
 int main(int argc, char *argv[])
 {

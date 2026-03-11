@@ -6,6 +6,7 @@
 #include <QMap>
 #include <QDateTime>
 #include <QMutex>
+#include <QVariant>
 
 struct SensorReading {
     QDateTime timestamp;

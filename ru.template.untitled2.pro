@@ -6,13 +6,13 @@ CONFIG += \
 PKGCONFIG += \
 
 SOURCES += \
-    src/LogSaver.cpp \
-    src/MLPack.cpp \
+    src/logsaver.cpp \
+    src/mlpack.cpp \
     src/main.cpp \
 
 HEADERS += \
-    src/LogSaver.h \
-    src/MLPack.h
+    src/logsaver.h \
+    src/mlpack.h
 
 DISTFILES += \
     rpm/ru.template.untitled2.spec \

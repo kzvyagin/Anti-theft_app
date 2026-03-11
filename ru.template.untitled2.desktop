@@ -7,7 +7,7 @@ Name=Template
 Name[ru]=Шаблон
 
 [X-Application]
-Permissions=Sensors;SecureStorage;PushNotifications;DeviceInfo;Internet;Location;RemovableMedia;UserDirs
+Permissions=Sensors;PushNotifications;DeviceInfo;Internet;Location;RemovableMedia;UserDirs
 OrganizationName=ru.template
 ApplicationName=untitled2
 ExecDBus=/usr/bin/ru.template.untitled2
